@@ -22,7 +22,6 @@
   z-index: -1;
   background: var(--header-bg);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   opacity: 0;
   transition: opacity 0.3s;
