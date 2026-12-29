@@ -9,7 +9,7 @@
   --roller: 54px;
   --paper-h: 424px;
   --overhang: 34px; /* how far the rollers stick out above and below the paper */
-  --stage-h: calc(var(--paper-h) + var(--overhang) * 2 + 50px);
+  --stage-h: calc(var(--paper-h) + var(--overhang) * 2);
   --accent: #ff2a3b;
   position: sticky;
   top: max(74px, calc((100svh + 70px - var(--stage-h)) / 2));
@@ -41,6 +41,7 @@
   height: 100%;
   padding: 0 calc(var(--roller) / 2 + 28px);
   transform: translateX(calc(var(--shift, 0px) * -1));
+  will-change: transform; /* its own layer, so unrolling uncovers the paper without redrawing it */
 }
 
 /* the paper stays dark in the light theme too, so its colours are its own */
@@ -66,13 +67,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.7));
 }
 
 /* closed, the second roller peeks out beside the first */
 .roller-right {
   z-index: 2;
   transform: translateX(max(var(--open, 0px), calc(var(--roller) * 0.55)));
+  will-change: transform;
 }
 
 .roller-cap {
@@ -115,6 +116,7 @@
   flex: 1;
   width: 86%;
   border-block: 3px solid var(--accent);
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.7);
   background:
     linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(255, 255, 255, 0.1) 35%, transparent 55%, rgba(0, 0, 0, 0.8)),
     var(--carving) calc(var(--turn, 0px)) 4px / 54px 120px repeat-x,
@@ -389,50 +391,6 @@
 
 .scroll-link path { fill: var(--accent); stroke: none; }
 
-/* ---------- Progress ---------- */
-.scroll-progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 50px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.scroll-percent {
-  min-width: 4ch;
-  font-variant-numeric: tabular-nums;
-}
-
-.scroll-bar {
-  width: 160px;
-  height: 3px;
-  border-radius: 3px;
-  background: var(--border);
-}
-
-.scroll-bar span {
-  position: relative;
-  display: block;
-  width: calc(var(--p, 0) * 100%);
-  height: 100%;
-  border-radius: 3px;
-  background: var(--primary);
-}
-
-.scroll-bar span::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: -5px;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: var(--primary);
-  box-shadow: 0 0 10px var(--primary);
-}
-
 /* ---------- Narrow screens: each role becomes two columns of paper, summary then details ---------- */
 @media (max-width: 1099px) {
   .scroll-stage { --paper-h: 416px; }
@@ -484,14 +442,11 @@
 }
 
 .still .roller-right { transform: none; right: 0; left: auto; }
-.still .scroll-hint-line,
-.still .scroll-progress-row { display: none; }
+.still .scroll-hint-line { display: none; }
 
 /* ---------- Small laptops: a 720px screen leaves about 550px for the page ---------- */
 @media (max-height: 640px) {
   .scroll-stage:not(.still) {
     --overhang: 22px;
-    --stage-h: calc(var(--paper-h) + var(--overhang) * 2 + 28px);
   }
-  .scroll-stage:not(.still) .scroll-progress-row { height: 28px; }
 }

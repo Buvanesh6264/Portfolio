@@ -5,6 +5,7 @@ import { FaGithub, FaArrowRight, FaLock } from "react-icons/fa";
 import Reveal from "./Reveal";
 import { ProjectScreen, ModuleScreen } from "./ProjectScreen";
 import { projects, projectTypes } from "../data/projects";
+import { sectionOf } from "../data/sections";
 
 const number = (i) => String(i + 1).padStart(2, "0");
 const ofType = (type) => (type === "All" ? projects : projects.filter((p) => p.type === type));
@@ -51,12 +52,12 @@ const CaseStudy = ({ project, onOpen }) => (
       <div className="case-text">
         {project.problem && (
           <div>
-            <h4>Problem <b>//</b> The challenge</h4>
+            <h4>The problem</h4>
             <p>{project.problem}</p>
           </div>
         )}
         <div>
-          <h4>{project.problem ? "Solution" : "Overview"} <b>//</b> What it does</h4>
+          <h4>{project.problem ? "The solution" : "Overview"}</h4>
           <p>{project.overview}</p>
         </div>
       </div>
@@ -64,7 +65,7 @@ const CaseStudy = ({ project, onOpen }) => (
         {project.modules.slice(0, 3).map((m, i) => (
           <li key={m.title}>
             <ModuleScreen title={m.title} variant={i} />
-            <h4><b>{number(i)} //</b> {m.title}</h4>
+            <h4><b>{number(i)}</b> {m.title}</h4>
             <p>{m.text}</p>
           </li>
         ))}
@@ -74,13 +75,13 @@ const CaseStudy = ({ project, onOpen }) => (
 );
 
 const Projects = () => {
-  const { hash } = useLocation();
+  const { pathname } = useLocation();
   const [type, setType] = useState(remembered.type);
   const [active, setActive] = useState(remembered.index); // the centred project
   const [still, setStill] = useState(() => window.matchMedia(STILL).matches);
   const pinRef = useRef(null); // tall wrapper: its extra height is the scrolling distance
   const stageRef = useRef(null); // the part that stays pinned
-  const returnTo = useRef(hash === "#projects" ? remembered.index : 0);
+  const returnTo = useRef(sectionOf(pathname) === "projects" ? remembered.index : 0);
   const shown = ofType(type);
   const last = shown.length - 1;
 
@@ -163,7 +164,7 @@ const Projects = () => {
       >
         <div className={`film-stage ${still ? "still" : ""}`} ref={stageRef}>
           <p className="playhead" aria-live="polite">
-            <span>{number(active)} / {number(last)} //</span> {project.title}
+            {project.title} <span>{active + 1} of {shown.length}</span>
           </p>
 
           <div className="strip">

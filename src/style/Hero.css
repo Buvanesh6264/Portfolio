@@ -44,7 +44,7 @@
   bottom: calc(var(--fig) * 0.87);
   translate: -50% 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: min(12.4vw, calc(var(--fig) * 0.27), 190px);
+  font-size: min(10.4vw, calc(var(--fig) * 0.24), 170px);
   line-height: 0.95;
   font-weight: 700;
   white-space: nowrap;
@@ -273,12 +273,13 @@
     grid-template-areas: "figure" "left" "right";
     row-gap: 26px;
     text-align: center;
-    padding-top: calc(min(17.5vw, 130px) + 84px);
   }
+  /* room for the name above the head; ".hero" is needed to win over .container's padding */
+  .hero .hero-stage { padding-top: calc(min(14.2vw, 130px) + 28px); }
   .hero-title {
     top: 0;
     bottom: auto;
-    font-size: min(17.5vw, 130px);
+    font-size: min(14.2vw, 130px);
   }
   .hero-hi { text-align: left; }
   .hero-figure {

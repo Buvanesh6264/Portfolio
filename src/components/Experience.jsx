@@ -63,7 +63,6 @@ const Experience = () => {
   const stageRef = useRef(null); // the part that stays pinned
   const windowRef = useRef(null); // visible stretch of paper
   const trackRef = useRef(null); // the whole paper
-  const percentRef = useRef(null);
   const reveal = useRef(() => {});
 
   useEffect(() => {
@@ -84,18 +83,20 @@ const Experience = () => {
     let extra = 0; // paper that doesn't fit in that width
     let distance = 1; // page scroll that takes it from closed to fully read
     let raf = null;
+    let drawn = null; // progress last drawn, to skip scrolling that doesn't change it
 
     const stickyTop = () => parseFloat(getComputedStyle(stage).top) || 0;
 
     const draw = () => {
       raf = null;
       const p = Math.min(1, Math.max(0, (stickyTop() - pin.getBoundingClientRect().top) / distance));
+      if (p === drawn) return;
+      drawn = p;
       const travelled = p * (full + extra);
       stage.style.setProperty("--open", `${Math.min(full, travelled)}px`);
       stage.style.setProperty("--shift", `${Math.max(0, travelled - full)}px`);
       stage.style.setProperty("--p", p);
       stage.classList.toggle("sealed", p < 0.02);
-      percentRef.current.textContent = `${Math.round(p * 100)}%`;
     };
     const queue = () => {
       if (raf === null) raf = requestAnimationFrame(draw);
@@ -107,6 +108,7 @@ const Experience = () => {
       distance = (full + extra) * 0.8;
       // a little more at the end, so it rests open before the page moves on
       pin.style.height = `${stage.offsetHeight + distance + 150}px`;
+      drawn = null;
       queue();
     };
 
@@ -203,11 +205,6 @@ const Experience = () => {
                   />
                 ))}
               </svg>
-            </div>
-
-            <div className="scroll-progress-row" aria-hidden="true">
-              Unrolled <span ref={percentRef} className="scroll-percent">0%</span>
-              <span className="scroll-bar"><span /></span>
             </div>
           </div>
         </div>

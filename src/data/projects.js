@@ -1,5 +1,7 @@
 // Plain data only (no JSX or asset imports): vite.config.ts also reads this file
 // to generate a static page for each project at build time.
+// Optional screenshots for a project page: put the files in public/screens/ and add
+//   images: [{ title: "Dashboard", src: "/screens/dashboard.webp" }],
 export const projectTypes = ["All", "Client Work", "Personal"];
 
 export const projects = [

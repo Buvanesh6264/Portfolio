@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { useLocation, useNavigationType } from "react-router-dom";
+import { useLocation, useNavigate, useNavigationType } from "react-router-dom";
+import { sectionOf, sectionPath } from "../data/sections";
 
-// Scrolls to the #section in the URL, to the top of a newly opened page,
+// Scrolls to the section in the address (/about), to the top of a newly opened page,
 // or back to where the visitor was when they use the browser's Back button.
 const ScrollManager = () => {
   const location = useLocation();
   const navType = useNavigationType();
+  const navigate = useNavigate();
   const positions = useRef({});
   const current = useRef(location);
   const first = useRef(true);
@@ -20,7 +22,12 @@ const ScrollManager = () => {
   }, []);
 
   useLayoutEffect(() => {
-    const samePage = !first.current && current.current.pathname === location.pathname;
+    const section = sectionOf(location.pathname);
+    const samePage =
+      !first.current &&
+      (section
+        ? !!sectionOf(current.current.pathname)
+        : current.current.pathname === location.pathname);
     first.current = false;
     current.current = location;
     const behavior = samePage ? "smooth" : "instant";
@@ -30,10 +37,16 @@ const ScrollManager = () => {
       window.scrollTo({ top: saved, behavior: "instant" });
       return;
     }
-    const target = location.hash && document.getElementById(location.hash.slice(1));
+    const target = section && section !== "home" && document.getElementById(section);
     if (target) target.scrollIntoView({ behavior });
     else window.scrollTo({ top: 0, behavior });
   }, [location, navType]);
+
+  // Old links such as /#about still work: they become /about.
+  useEffect(() => {
+    const old = location.pathname === "/" && location.hash && sectionOf(location.hash.slice(1));
+    if (old) navigate(sectionPath(old), { replace: true });
+  }, [location, navigate]);
 
   return null;
 };

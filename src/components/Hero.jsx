@@ -8,7 +8,7 @@ import FlipPortrait from "./FlipPortrait";
 
 import { experienceLabel } from "../data/experience";
 
-const NAME = "BUVANESH".split("");
+const NAME = "BUVANESH\u00a0M".split(""); // a no-break space, so the gap keeps its width
 
 const subtitles = ["Full Stack", "MERN Stack", "Next.js", "React Native"];
 
@@ -83,15 +83,15 @@ const Hero = () => {
             scalable, secure, and user-friendly web and mobile applications.
           </p>
           <div className="hero-actions anim" style={{ "--d": "0.85s" }}>
-            <Link to="/#contact" className="btn btn-primary">Contact Me</Link>
-            <Link to="/#projects" className="btn btn-secondary">View Projects</Link>
+            <Link to="/contact" className="btn btn-primary">Contact Me</Link>
+            <Link to="/projects" className="btn btn-secondary">View Projects</Link>
             <a href={resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
               <FaDownload /> Resume
             </a>
           </div>
         </div>
       </div>
-      <Link to="/#about" className="scroll-hint" aria-label="Scroll down">
+      <Link to="/about" className="scroll-hint" aria-label="Scroll down">
         <FaArrowDown />
       </Link>
     </section>

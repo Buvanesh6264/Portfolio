@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import LampToggle from "./LampToggle";
 import "../style/Header.css";
+import { sectionPath } from "../data/sections";
 
 const navItems = [
   { id: "home", label: "Home" },
@@ -27,8 +28,8 @@ const Header = ({ activeSection, darkMode, setDarkMode }) => {
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="container">
         <div className="header-content">
-          <Link to="/#home" className="logo">
-            Buvanesh<span className="gradient-text">.</span>
+          <Link to="/" className="logo">
+            Buvanesh<span className="gradient-text">.</span>M
           </Link>
 
           <nav className={`nav ${isMenuOpen ? "open" : ""}`}>
@@ -36,7 +37,7 @@ const Header = ({ activeSection, darkMode, setDarkMode }) => {
               {navItems.map((item) => (
                 <li key={item.id}>
                   <Link
-                    to={`/#${item.id}`}
+                    to={sectionPath(item.id)}
                     onClick={() => setIsMenuOpen(false)}
                     className={`nav-link ${activeSection === item.id ? "active" : ""}`}
                   >

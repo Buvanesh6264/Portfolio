@@ -29,10 +29,15 @@
   padding: 0 24px 4px;
   text-align: center;
   font-weight: 600;
-  color: var(--primary-2);
+  color: var(--text);
 }
 
-.playhead span { opacity: 0.75; }
+.playhead span {
+  margin-left: 8px;
+  color: var(--primary-2);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
 
 /* pointer touching the top of the centred frame */
 .playhead::after {
@@ -183,6 +188,7 @@
 }
 
 .screen b { color: #ff5a64; }
+.screen-title b { margin-right: 4px; }
 
 .screen-tiles {
   display: grid;
@@ -276,6 +282,7 @@
 
 .case-facts b,
 .case h4 b { color: var(--primary-2); }
+.case h4 b { margin-right: 4px; }
 
 .case-actions {
   display: flex;

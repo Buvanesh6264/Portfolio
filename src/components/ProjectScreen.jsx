@@ -53,7 +53,7 @@ export const ProjectScreen = memo(({ project, number }) => {
           {project.modules.map((m) => <span key={m.title}>{m.title}</span>)}
         </span>
         <span className="screen-main">
-          <span className="screen-title"><b>{number} //</b> {project.title}</span>
+          <span className="screen-title"><b>{number}</b> {project.title}</span>
           <span className="screen-tiles" aria-hidden="true">
             {tiles.map((t, i) => (
               <span key={t.title}><b>{i + 1}</b>{t.title}</span>

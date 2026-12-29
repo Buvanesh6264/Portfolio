@@ -4,12 +4,13 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import autoprefixer from "autoprefixer";
 import { projects } from "./src/data/projects.js";
+import { SECTIONS } from "./src/data/sections.js";
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-// Writes dist/projects/<slug>/index.html so opening or refreshing a project link
-// works on any static host, with the right title and description when shared.
+// Writes dist/<section>/index.html and dist/projects/<slug>/index.html, so opening or
+// refreshing any link works on any static host. Project pages also get the right title and description when shared.
 const projectPages = (): Plugin => {
   let outDir = "dist";
   return {
@@ -20,6 +21,10 @@ const projectPages = (): Plugin => {
     },
     writeBundle() {
       const html = readFileSync(join(outDir, "index.html"), "utf8");
+      for (const section of SECTIONS.slice(1)) {
+        mkdirSync(join(outDir, section), { recursive: true });
+        writeFileSync(join(outDir, section, "index.html"), html);
+      }
       for (const p of projects) {
         const title = escapeHtml(`${p.title} | Buvanesh M`);
         const text = escapeHtml(p.summary);
