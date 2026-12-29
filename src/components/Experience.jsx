@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "../style/Experience.css";
 import { FaExternalLinkAlt, FaChevronDown } from "react-icons/fa";
 import Reveal from "./Reveal";
@@ -7,7 +7,7 @@ import { jobs } from "../data/experience";
 const roles = [...jobs].reverse(); // oldest first, in the order the scroll reveals them
 
 // With reduced motion, or a screen too short to pin the scroll on, it is simply shown open.
-const STILL = "(prefers-reduced-motion: reduce), (max-height: 620px)";
+const STILL = "(prefers-reduced-motion: reduce), (max-height: 540px)";
 
 // Torn paper edge: x in % along the paper, y as a small notch from the top or bottom.
 const TORN = (() => {
@@ -75,7 +75,8 @@ const Experience = () => {
 
   // Page scroll -> how far the paper is unrolled. If the paper is longer than the screen
   // (phones), the rest of the scrolling winds it along from right to left.
-  useEffect(() => {
+  // A layout effect, so it stops before the page changes and its elements are gone.
+  useLayoutEffect(() => {
     if (still) return;
     const pin = pinRef.current;
     const stage = stageRef.current;
@@ -122,6 +123,7 @@ const Experience = () => {
       });
     };
 
+    measure();
     const observer = new ResizeObserver(measure);
     observer.observe(stage);
     observer.observe(trackRef.current);

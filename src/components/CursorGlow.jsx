@@ -26,7 +26,7 @@ const CursorGlow = () => {
     const onOver = (e) => {
       const t = e.target;
       const isText = !!t.closest("input, textarea");
-      const hot = !isText && !!t.closest("a, button, [role='tab'], .skill-icon, .project-card");
+      const hot = !isText && !!t.closest("a, button, [role='tab'], .skill-icon");
       ring.current?.classList.toggle("hot", hot);
       glow.current?.classList.toggle("hot", hot);
       ring.current?.classList.toggle("text", isText);

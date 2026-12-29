@@ -79,7 +79,6 @@ function App() {
         darkMode={darkMode}
         setDarkMode={setDarkMode}
       />
-      <ScrollManager />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -87,6 +86,8 @@ function App() {
           <Route path="*" element={<ProjectDetail />} />
         </Routes>
       </main>
+      {/* after the page, so it scrolls once the sections have their final height */}
+      <ScrollManager />
       <Footer />
     </div>
   );

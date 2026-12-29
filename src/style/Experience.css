@@ -486,3 +486,12 @@
 .still .roller-right { transform: none; right: 0; left: auto; }
 .still .scroll-hint-line,
 .still .scroll-progress-row { display: none; }
+
+/* ---------- Small laptops: a 720px screen leaves about 550px for the page ---------- */
+@media (max-height: 640px) {
+  .scroll-stage:not(.still) {
+    --overhang: 22px;
+    --stage-h: calc(var(--paper-h) + var(--overhang) * 2 + 28px);
+  }
+  .scroll-stage:not(.still) .scroll-progress-row { height: 28px; }
+}

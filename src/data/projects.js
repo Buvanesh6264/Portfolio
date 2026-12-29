@@ -268,36 +268,6 @@ export const projects = [
       { title: "Sign-in", text: "Accounts are protected with JWT authentication." },
     ],
   },
-  {
-    slug: "support-staff-app",
-    title: "Support Staff App",
-    type: "Personal",
-    summary: "Cross-platform mobile app for managing device inventory and parcel tracking.",
-    technologies: ["React Native", "Express.js", "MongoDB"],
-    githubLink: "https://github.com/Buvanesh6264/Yahvipay_Support_Staff_App",
-    overview:
-      "A React Native app that gives support staff one place to manage device stock and follow parcels, backed by an Express.js API and MongoDB.",
-    modules: [
-      { title: "Device inventory", text: "Keep track of the devices in stock." },
-      { title: "Parcel tracking", text: "Follow parcels as they are sent and received." },
-      { title: "Cross-platform", text: "One React Native codebase for mobile devices." },
-    ],
-  },
-  {
-    slug: "book-store",
-    title: "Book Store",
-    type: "Personal",
-    summary: "Managed book records using CRUD operations, Spring MVC, and MySQL database.",
-    technologies: ["Spring Boot", "Thymeleaf", "MySQL"],
-    githubLink: "https://github.com/Buvanesh6264/bookstore/tree/master/bookStore",
-    overview:
-      "A Java web application for managing book records, built with Spring Boot and server-rendered Thymeleaf pages.",
-    modules: [
-      { title: "Book records", text: "Add, view, update and delete books." },
-      { title: "Spring MVC", text: "Clear separation between controllers, data and pages." },
-      { title: "MySQL storage", text: "Records are kept in a relational database." },
-    ],
-  },
 ];
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);

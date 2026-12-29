@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 const DURATION = 0.9; // seconds to type (or delete) everything
 const POINT = 0.75; // how far down the screen the trigger point sits (0 = top, 1 = bottom)
@@ -9,7 +9,8 @@ export const useTyping = (total) => {
   const ref = useRef(null);
   const [count, setCount] = useState(0);
 
-  useEffect(() => {
+  // A layout effect, so it stops before the page changes and its element is gone.
+  useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setCount(total);
       return;
