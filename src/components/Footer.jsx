@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "../style/Footer.css";
-import { FaEnvelope, FaLinkedin, FaGithub, FaArrowUp } from "react-icons/fa";
+import { FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
 
 const links = ["home", "about", "skills", "experience", "projects", "contact"];
 
@@ -55,14 +55,6 @@ const Footer = () => {
           © {new Date().getFullYear()} Designed with <span className="red-heart">❤️</span> by{" "}
           <span className="gradient-text">Buvanesh</span>
         </span>
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="to-top"
-          aria-label="Back to top"
-        >
-          <FaArrowUp />
-        </button>
       </div>
     </footer>
   );

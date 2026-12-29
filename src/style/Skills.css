@@ -57,7 +57,9 @@
   --cat-idle: 1.3;
   container-type: inline-size;
   position: relative;
-  width: 100%;
+  /* as wide as its height allows, so the whole orbit fits between header and caption */
+  --fit: calc((100svh - 130px) * 1.222);
+  width: min(100%, max(640px, var(--fit)));
   margin: 0 auto;
 }
 
@@ -69,7 +71,8 @@
   --cat-icon: 6.2cqw;
   --core-idle: 1.6;
   --cat-idle: 1.3;
-  max-width: 500px;
+  --fit: calc((100svh - 130px) * 0.729);
+  width: min(100%, 500px, max(300px, var(--fit)));
 }
 
 .orbit-lines {
@@ -143,7 +146,8 @@
 /* the spinning parts get their own GPU layer, and rest while off screen */
 .ring-trail,
 .ring-dash,
-.eye-blades,
+.eye-pattern,
+.eye-core,
 .core-sparks {
   will-change: transform;
 }
@@ -211,11 +215,7 @@
   box-shadow: 0 0 60px rgba(229, 37, 42, 0.85);
 }
 
-.eye {
-  position: absolute;
-  inset: 0;
-}
-
+.eye,
 .eye svg {
   position: absolute;
   inset: 0;
@@ -223,24 +223,13 @@
   height: 100%;
 }
 
-.eye-blades {
-  animation: orbitSpin 9s linear infinite;
+.eye-pattern {
+  animation: orbitSpin 14s linear infinite;
 }
 
-.eye-b,
-.eye-dot {
-  transition: opacity 0.3s, transform 0.5s var(--spring);
-}
-
-.eye-dot,
-.open .eye-b {
-  opacity: 0;
-  transform: scale(0.3);
-}
-
-.open .eye-dot {
-  opacity: 1;
-  transform: none;
+/* the small inner eye turns the other way */
+.eye-core {
+  animation: orbitSpin 7s linear infinite reverse;
 }
 
 @keyframes corePulse {

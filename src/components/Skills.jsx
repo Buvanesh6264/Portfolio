@@ -92,8 +92,10 @@ const Skills = () => {
   const [focus, setFocus] = useState(null); // wide layout only: category being highlighted
   const [burst, setBurst] = useState(0); // replays the sparks and shockwave
   const stageRef = useRef(null);
+  const viewRef = useRef(null);
   const spinRef = useRef(null);
   const touched = useRef(false);
+  const autoOpenedAt = useRef(-Infinity);
   const [onScreen, setOnScreen] = useState(false);
   const isOpen = origin !== null;
 
@@ -102,13 +104,27 @@ const Skills = () => {
     setBurst((n) => n + 1);
   };
 
+  // Bring the whole orbit and its caption on screen, clear of the header (scroll-padding-top).
+  const showAll = () => {
+    const view = viewRef.current;
+    const header = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const fits = view.offsetHeight <= window.innerHeight - header;
+    view.scrollIntoView({ block: fits ? "center" : "start" });
+  };
+
+  // A click meant to open the orbit can land just after it opened by itself;
+  // it shouldn't close it again.
+  const justAutoOpened = () => performance.now() - autoOpenedAt.current < 1000;
+
   const pick = (g) => {
     touched.current = true;
-    if (!isOpen) {
-      ignite(g);
-    } else if (compact) {
-      if (origin === g) setOrigin(null);
-      else ignite(g);
+    if (isOpen && compact && origin === g && !justAutoOpened()) {
+      setOrigin(null);
+      return;
+    }
+    showAll();
+    if (!isOpen || compact) {
+      if (origin !== g) ignite(g);
     } else {
       setFocus(focus === g ? null : g);
     }
@@ -117,8 +133,12 @@ const Skills = () => {
   const toggleCore = () => {
     touched.current = true;
     setFocus(null);
-    if (isOpen) setOrigin(null);
-    else ignite(0);
+    if (isOpen && !justAutoOpened()) {
+      setOrigin(null);
+      return;
+    }
+    showAll();
+    if (!isOpen) ignite(0);
   };
 
   // Open on its own once the visitor has stopped on this section.
@@ -135,6 +155,7 @@ const Skills = () => {
             return;
           }
           touched.current = true;
+          autoOpenedAt.current = performance.now();
           ignite(0);
         };
         timer = setTimeout(openWhenReady, AUTO_OPEN_MS);
@@ -155,7 +176,7 @@ const Skills = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Each ignition spins the blades up, then lets them settle to idle speed.
+  // Each ignition spins the eye up, then lets it settle to idle speed.
   useEffect(() => {
     const spin = spinRef.current?.getAnimations?.()[0];
     if (!burst || !spin) return;
@@ -197,6 +218,7 @@ const Skills = () => {
           </p>
         </Reveal>
 
+        <div ref={viewRef}>
         <div
           ref={stageRef}
           className={`orbit ${compact ? "compact" : ""} ${isOpen ? "open" : ""} ${
@@ -260,7 +282,7 @@ const Skills = () => {
             onClick={toggleCore}
             aria-label={isOpen ? "Close all skills" : "Show all skills"}
           >
-            <SharinganEye bladesRef={spinRef} />
+            <SharinganEye patternRef={spinRef} />
           </button>
           <div className="core-sparks" aria-hidden="true">
             <span /><span /><span />
@@ -336,6 +358,7 @@ const Skills = () => {
             `${skills.length} skills in ${groups.length} groups`
           )}
         </p>
+        </div>
       </div>
     </section>
   );

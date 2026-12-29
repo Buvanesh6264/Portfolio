@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import { skills } from "../data/skills";
-import { projects } from "../data/projects";
 import { getExperienceYears } from "../data/experience";
 
 const years = getExperienceYears();
 
 const stats = [
   { value: years, decimals: Number.isInteger(years) ? 0 : 1, suffix: "+", label: "Years Experience" },
-  { value: projects.length, decimals: 0, suffix: "+", label: "Projects Built" },
+  { value: 30, decimals: 0, suffix: "+", label: "Projects Built" },
   { value: skills.length, decimals: 0, suffix: "+", label: "Technologies" },
   { value: 2, decimals: 0, suffix: "", label: "Companies" },
 ];

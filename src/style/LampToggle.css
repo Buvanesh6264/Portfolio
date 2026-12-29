@@ -1,0 +1,29 @@
+/* The slot keeps the lamp's place in the header row; the lamp itself hangs from the
+   very top of the page. */
+.lamp-slot { height: 40px; }
+
+.lamp-hanger {
+  position: absolute;
+  top: 0;
+  /* kept out of the page snapshot, so it goes on swinging while the light spreads */
+  view-transition-name: lamp;
+}
+
+/* ---------- Light spreading over the page (driven from LampToggle.jsx) ---------- */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-group(lamp),
+::view-transition-new(lamp) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(lamp) { display: none; }
+
+.light-off::view-transition-old(root) { z-index: 2; }
+.light-off::view-transition-new(root) { z-index: 1; }
+
+/* colours change at once under the moving edge instead of fading on their own */
+.theme-switching *:not(.lamp *) {
+  transition: none !important;
+}

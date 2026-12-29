@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaSun, FaMoon } from "react-icons/fa";
+import LampToggle from "./LampToggle";
 import "../style/Header.css";
 
 const navItems = [
@@ -48,13 +48,7 @@ const Header = ({ activeSection, darkMode, setDarkMode }) => {
           </nav>
 
           <div className="header-actions">
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="theme-toggle"
-              aria-label="Toggle dark mode"
-            >
-              {darkMode ? <FaSun /> : <FaMoon />}
-            </button>
+            <LampToggle darkMode={darkMode} setDarkMode={setDarkMode} />
             <button
               className="menu-toggle"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
