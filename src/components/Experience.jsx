@@ -27,6 +27,7 @@ const experiences = [
       "Building and maintaining full-stack web applications with React, Next.js, Node.js and Express.js.",
       "Integrating third-party and internal APIs to power product features end to end.",
       "Using Redis for caching to keep applications fast and responsive.",
+      "Deploying manually: frontend and backend on Linode servers, with the database managed separately on DigitalOcean.",
     ],
     tech: ["React", "Next.js", "Node.js", "Redis", "API Integration"],
   },

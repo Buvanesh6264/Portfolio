@@ -1,21 +1,19 @@
 import { useState, useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Experience from "./components/Experience";
+import Home from "./components/Home";
+import ProjectDetail from "./components/ProjectDetail";
+import ScrollManager from "./components/ScrollManager";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import CursorGlow from "./components/CursorGlow";
-import Marquee from "./components/Marquee";
 import "./App.css";
 import "./style/Effects.css";
 
 const SECTIONS = ["home", "about", "skills", "experience", "projects", "contact"];
 
 function App() {
+  const { pathname } = useLocation();
   const [activeSection, setActiveSection] = useState("home");
   const [progress, setProgress] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -39,6 +37,11 @@ function App() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
 
+      if (pathname !== "/") {
+        setActiveSection(pathname.startsWith("/projects/") ? "projects" : "");
+        return;
+      }
+
       const position = window.scrollY + window.innerHeight / 3;
       let current = SECTIONS[0];
       for (const id of SECTIONS) {
@@ -51,19 +54,20 @@ function App() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <div className={`app ${loaded ? "loaded" : ""}`}>
       <Loader onDone={() => setLoaded(true)} />
       <CursorGlow />
-      <a
-        href="#home"
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         className={`back-to-top ${progress > 15 ? "show" : ""}`}
         aria-label="Back to top"
       >
         ↑
-      </a>
+      </button>
       <div className="scroll-progress" style={{ width: `${progress}%` }} />
       <div className="bg-blobs" aria-hidden="true">
         <span className="blob blob-1" />
@@ -75,14 +79,13 @@ function App() {
         darkMode={darkMode}
         setDarkMode={setDarkMode}
       />
+      <ScrollManager />
       <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:slug" element={<ProjectDetail />} />
+          <Route path="*" element={<ProjectDetail />} />
+        </Routes>
       </main>
       <Footer />
     </div>

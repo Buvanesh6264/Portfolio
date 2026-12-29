@@ -16,8 +16,8 @@ const Particles = () => {
 
     const color = () =>
       document.documentElement.getAttribute("data-theme") === "light"
-        ? "124, 58, 237"
-        : "167, 139, 250";
+        ? "193, 18, 31"
+        : "255, 90, 90";
 
     const resize = () => {
       const dpr = window.devicePixelRatio || 1;

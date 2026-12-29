@@ -1,5 +1,5 @@
 import "../style/About.css";
-import img from "../assets/buvaneshphoto.jpg";
+import img from "../assets/buvanesh-portrait.webp";
 import { FaUser, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import Reveal from "./Reveal";
 import Stats from "./Stats";

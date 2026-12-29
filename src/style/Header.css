@@ -53,6 +53,7 @@
 }
 
 .nav-link {
+  display: block;
   background: none;
   border: none;
   color: var(--muted);

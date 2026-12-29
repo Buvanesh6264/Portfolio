@@ -4,6 +4,7 @@
   z-index: 9999;
   display: grid;
   place-items: center;
+  overflow: hidden;
   pointer-events: all;
 }
 
@@ -17,10 +18,7 @@
   left: 0;
   width: 100%;
   height: 50.5%;
-  background:
-    radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.35), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.3), transparent 55%),
-    #070b18;
+  background: #000000;
   transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1) 0.15s;
 }
 
@@ -33,10 +31,6 @@
 .loader-center {
   position: relative;
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
   transition: opacity 0.4s, transform 0.6s;
 }
 
@@ -45,87 +39,209 @@
   transform: scale(1.4);
 }
 
-.loader-b-wrap {
+/* every layer below is stacked on this square */
+.loader-emblem {
   position: relative;
-  width: 150px;
-  height: 150px;
-  display: grid;
-  place-items: center;
+  width: min(320px, 72vw);
+  aspect-ratio: 1;
+  animation: loaderAppear 0.7s ease-out both;
 }
 
-.loader-b {
-  width: 100px;
-  height: 120px;
-  overflow: visible;
-  filter: drop-shadow(0 0 22px rgba(139, 92, 246, 0.7));
-  animation: bPulse 1.6s ease-in-out infinite;
-}
-
-.loader-b-text {
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-size: 110px;
-  font-weight: 700;
-  stroke-width: 2;
-  stroke-dasharray: 400;
-  stroke-dashoffset: 400;
-  fill-opacity: 0;
-  animation: bDraw 1.6s ease forwards, bFill 0.8s ease 1.2s forwards;
-}
-
-@keyframes bDraw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes bFill {
-  to { fill-opacity: 1; }
-}
-
-@keyframes bPulse {
-  50% { transform: scale(1.07); }
-}
-
-.loader-ring {
+.loader-emblem > *,
+.loader-layer > * {
   position: absolute;
   inset: 0;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  border-top-color: #8b5cf6;
-  border-right-color: #06b6d4;
-  animation: loaderSpin 1.2s linear infinite;
-}
-
-.loader-ring-2 {
-  inset: 14px;
-  border-top-color: #06b6d4;
-  border-right-color: transparent;
-  border-left-color: #8b5cf6;
-  animation-duration: 1.9s;
-  animation-direction: reverse;
-  opacity: 0.7;
-}
-
-@keyframes loaderSpin {
-  to { transform: rotate(360deg); }
-}
-
-.loader-bar {
-  width: 180px;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.loader-bar span {
-  display: block;
+  width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #8b5cf6, #06b6d4);
-  border-radius: 3px;
 }
 
-.loader-percent {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.2em;
-  color: #94a3b8;
+.loader-layer {
+  will-change: transform;
+}
+
+.loader-glow {
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(229, 37, 42, 0.6) 55%, transparent);
+  opacity: 0.6;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.loader.surge .loader-glow { opacity: 1; transform: scale(1.15); }
+.loader.burst .loader-glow,
+.loader.opening .loader-glow { opacity: 1; transform: scale(1.4); }
+
+/* ---------- Step 1: chakra gathers into a plain red disc ---------- */
+.loader-gather {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    #ffb3a8 0,
+    #ff4b45 11%,
+    #c3161d 20%,
+    #8d0f15 42%,
+    #5c090d 60%,
+    #120204 61.5%,
+    #120204 65%,
+    transparent 65.5%
+  );
+}
+
+.loader-swirl {
+  fill: #ff7a70;
+  transition: opacity 0.35s;
+}
+
+.loader-particles {
+  transition: opacity 0.3s;
+}
+
+.loader-particles span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ff6a60;
+  box-shadow: 0 0 8px #ff2a2a;
+  opacity: 0;
+  animation: loaderGather 0.6s ease-in var(--delay) infinite;
+}
+
+.loader:not(.gather) .loader-swirl,
+.loader:not(.gather) .loader-particles { opacity: 0; }
+
+/* ---------- Step 2: tomoe disc spins, outer rings counter-rotate ---------- */
+/* the emblem image is split into rings / disc / upright "b" by radius */
+.loader-ring {
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 65%, #000 69%);
+  mask-image: radial-gradient(circle closest-side, transparent 65%, #000 69%);
+}
+
+.loader-disc { clip-path: circle(32.7%); }
+.loader-core { clip-path: circle(14.2%); }
+
+.loader-disc,
+.loader-core { transition: opacity 0.35s; }
+
+.loader.gather .loader-disc,
+.loader.gather .loader-core { opacity: 0; }
+
+/* ---------- Step 5: motion trails and flare ---------- */
+.loader .loader-ghost {
+  opacity: 0;
+  transform: rotate(10deg);
+}
+
+.loader .loader-ghost-far { transform: rotate(20deg); }
+
+/* trails sit above the main disc, faded, only while surging */
+.loader.surge .loader-ghost {
+  z-index: 1;
+  opacity: 0.35;
+  transform: rotate(-10deg);
+}
+
+.loader.surge .loader-ghost-far {
+  opacity: 0.2;
+  transform: rotate(-20deg);
+}
+
+.loader-streaks {
+  mix-blend-mode: screen;
+  z-index: 2;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0deg, rgba(255, 70, 55, 0.9) 75deg, transparent 80deg,
+    transparent 120deg, rgba(255, 130, 105, 0.9) 195deg, transparent 200deg,
+    transparent 240deg, rgba(255, 70, 55, 0.9) 315deg, transparent 320deg
+  );
+  -webkit-mask-image: radial-gradient(circle closest-side, transparent 30%, #000 38%, transparent 46%, #000 56%, transparent 64%);
+  mask-image: radial-gradient(circle closest-side, transparent 30%, #000 38%, transparent 46%, #000 56%, transparent 64%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.loader.surge .loader-streaks { opacity: 1; }
+
+/* ---------- Step 6: flash, rays and shockwave ---------- */
+.loader-flash {
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    #ffffff 0,
+    #ffe1dc 17%,
+    #ff7a70 30%,
+    rgba(255, 50, 45, 0.55) 48%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.35s ease-out;
+}
+
+.loader-letter {
+  fill: #a30f17;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.loader-emblem > .loader-rays {
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.45s ease-out;
+}
+
+.loader-shockwave {
+  border: 3px solid #ff8a80;
+  border-radius: 50%;
+  box-shadow: 0 0 24px #ff2a2a, inset 0 0 24px #ff2a2a;
+  opacity: 0;
+}
+
+.loader.burst .loader-flash,
+.loader.opening .loader-flash,
+.loader.burst .loader-letter,
+.loader.opening .loader-letter,
+.loader.burst .loader-rays,
+.loader.opening .loader-rays {
+  opacity: 1;
+  transform: none;
+}
+
+.loader.burst .loader-shockwave,
+.loader.opening .loader-shockwave {
+  animation: loaderShockwave 0.8s ease-out both;
+}
+
+.loader.burst .loader-shockwave-late,
+.loader.opening .loader-shockwave-late {
+  animation-delay: 0.18s;
+}
+
+@keyframes loaderAppear {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+@keyframes loaderGather {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateX(calc(min(320px, 72vw) * 0.55)); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(calc(var(--angle) + 70deg)) translateX(0); }
+}
+
+@keyframes loaderShockwave {
+  0% { opacity: 0; transform: scale(0.5); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* the burst is skipped, so never flash it while the curtain opens */
+@media (prefers-reduced-motion: reduce) {
+  .loader-flash,
+  .loader-letter,
+  .loader-rays,
+  .loader-shockwave { display: none; }
 }

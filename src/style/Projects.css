@@ -1,11 +1,26 @@
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: 28px;
 }
 
 .project-wrap {
   display: flex;
+  grid-column: span 2;
+}
+
+.project-wrap.wide {
+  grid-column: span 3;
+}
+
+@media (max-width: 1000px) {
+  .project-wrap,
+  .project-wrap.wide { grid-column: span 3; }
+}
+
+@media (max-width: 680px) {
+  .project-wrap,
+  .project-wrap.wide { grid-column: 1 / -1; }
 }
 
 .project-card {
@@ -25,7 +40,7 @@
   inset: 0;
   background: radial-gradient(
     300px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(139, 92, 246, 0.22),
+    rgba(229, 37, 42, 0.22),
     transparent 60%
   );
   opacity: 0;
@@ -42,9 +57,48 @@
   opacity: 1;
 }
 
-.project-content,
+.project-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.project-type {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--gradient);
+  color: #fff;
+}
+
 .project-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* the details link covers the whole card; the code link sits above it */
+.project-link-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-link-main:focus-visible {
+  outline: none;
+}
+
+.project-link-main:focus-visible::after {
+  outline: 2px solid var(--primary-2);
+  outline-offset: -4px;
+  border-radius: 20px;
+}
+
+.project-link-code {
   position: relative;
+  z-index: 1;
 }
 
 .project-number {

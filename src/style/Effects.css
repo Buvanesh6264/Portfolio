@@ -6,25 +6,37 @@
   animation-play-state: paused;
 }
 
-/* ---------- Hero name: letter-by-letter ---------- */
+/* ---------- Hero name: flip in, then a light gleam + gentle wave ---------- */
 .hero-name {
   display: inline-block;
   background: none;
   -webkit-text-fill-color: initial;
+  perspective: 600px;
 }
 
 .hero-name .letter {
+  --base-pos: calc(var(--i) * 10%) 0;
   display: inline-block;
-  background: var(--gradient);
-  background-size: 1100% 100%;
-  background-position: calc(var(--i) * 10%) 0;
+  background-image: linear-gradient(100deg, transparent 38%, var(--gleam) 50%, transparent 62%),
+    var(--gradient-text);
+  background-size: 300% 100%, 1100% 100%;
+  background-position: 100% 0, var(--base-pos);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   opacity: 0;
-  transform: translateY(40px) rotate(8deg);
-  animation: letterIn 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
-  animation-delay: calc(0.5s + var(--i) * 0.06s);
+  transform: translateY(60px) rotateX(-90deg) scale(0.6);
+  transform-origin: 50% 100%;
+  animation:
+    letterIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.4) calc(0.5s + var(--i) * 0.08s) forwards,
+    letterGleam 5s linear calc(2s + var(--i) * 0.09s) infinite,
+    letterWave 5s ease-in-out calc(2s + var(--i) * 0.09s) infinite;
+  transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.6), filter 0.3s;
+}
+
+.hero-name .letter:hover {
+  scale: 1.18;
+  filter: drop-shadow(0 0 14px var(--primary));
 }
 
 .app:not(.loaded) .hero-name .letter {
@@ -33,6 +45,17 @@
 
 @keyframes letterIn {
   to { opacity: 1; transform: none; }
+}
+
+@keyframes letterGleam {
+  0% { background-position: 100% 0, var(--base-pos); }
+  14%, 100% { background-position: 0 0, var(--base-pos); }
+}
+
+/* uses "translate" so it doesn't fight letterIn's transform */
+@keyframes letterWave {
+  0%, 18%, 100% { translate: 0 0; }
+  8% { translate: 0 -10px; }
 }
 
 /* ---------- Particles ---------- */
@@ -48,31 +71,6 @@
 .hero .container {
   position: relative;
   z-index: 1;
-}
-
-/* ---------- Floating tech chips around the photo ---------- */
-.float-chip {
-  position: absolute;
-  z-index: 3;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  background: var(--card);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(10px);
-  box-shadow: var(--shadow);
-  white-space: nowrap;
-  animation: chipFloat 5s ease-in-out infinite;
-}
-
-.chip-1 { top: 6%; right: -14%; }
-.chip-2 { bottom: 16%; left: -16%; animation-delay: -1.7s; }
-.chip-3 { bottom: -2%; right: 2%; animation-delay: -3.2s; }
-
-@keyframes chipFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
 }
 
 /* ---------- Tilt ---------- */
@@ -163,8 +161,6 @@
 
 @media (max-width: 700px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .chip-1 { right: -4%; }
-  .chip-2 { left: -4%; }
 }
 
 /* ---------- Section title underline draws in ---------- */
@@ -222,14 +218,14 @@
   width: 320px;
   height: 320px;
   margin: -160px 0 0 -160px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 65%);
+  background: radial-gradient(circle, rgba(229, 37, 42, 0.2), transparent 65%);
   transition: opacity 0.4s, background 0.3s;
 }
 
 .cursor-glow.active { opacity: 1; }
 
 .cursor-glow.hot {
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.3), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 90, 90, 0.3), transparent 65%);
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -238,6 +234,8 @@
 
 /* ---------- Back to top ---------- */
 .back-to-top {
+  border: none;
+  cursor: pointer;
   position: fixed;
   right: 22px;
   bottom: 22px;
@@ -250,7 +248,7 @@
   background: var(--gradient);
   color: #fff;
   font-size: 1.3rem;
-  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.45);
+  box-shadow: 0 10px 28px rgba(229, 37, 42, 0.45);
   opacity: 0;
   transform: translateY(20px) scale(0.8);
   pointer-events: none;

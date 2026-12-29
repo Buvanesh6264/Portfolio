@@ -1,3 +1,4 @@
+/* ---------- Filter pills (used by the Projects section) ---------- */
 .skill-filters {
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +33,7 @@
   background: var(--gradient);
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 22px rgba(229, 37, 42, 0.4);
 }
 
 .filter-count {
@@ -42,84 +43,442 @@
   background: rgba(255, 255, 255, 0.18);
 }
 
-.skill-cat {
+/* ---------- Skill orbit ----------
+   Positions and sizes are in cqw (1% of the stage width), so everything scales
+   together. --x / --y are set per element in Skills.jsx, measured from the centre. */
+.orbit {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --core: 15.5cqw;
+  --cat: 9.6cqw;
+  --tile: 6.3cqw;
+  --tile-icon: 3.4cqw;
+  --cat-icon: 3.7cqw;
+  --core-idle: 1.55;
+  --cat-idle: 1.3;
+  container-type: inline-size;
   position: relative;
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  margin-top: -8px;
-}
-
-.skill-icon.dimmed.reveal,
-.skill-icon.dimmed.reveal.in-view {
-  opacity: 0.18;
-  filter: grayscale(1);
-  transform: scale(0.92);
-}
-
-.skill-icon.dimmed.reveal.in-view:hover {
-  transform: scale(0.92);
-  box-shadow: none;
-  border-color: var(--border);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 20px;
-  max-width: 950px;
+  width: 100%;
   margin: 0 auto;
 }
 
-.skill-icon {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 28px 12px;
-  border-radius: 18px;
-  box-shadow: none;
-  transition: opacity 0.5s, transform 0.35s, border-color 0.35s, box-shadow 0.35s, filter 0.5s;
+.orbit.compact {
+  --core: 19cqw;
+  --cat: 14.8cqw;
+  --tile: 15cqw;
+  --tile-icon: 7.8cqw;
+  --cat-icon: 6.2cqw;
+  --core-idle: 1.6;
+  --cat-idle: 1.3;
+  max-width: 500px;
 }
 
-.skill-icon.in-view:hover {
-  transform: translateY(-8px) scale(1.04);
-  border-color: var(--primary);
-  box-shadow: var(--shadow);
-}
-
-.skill-glow {
+.orbit-lines {
   position: absolute;
-  top: -40px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
   left: 50%;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 0.4s;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  transform: scale(var(--ring));
+  transition: transform 0.6s var(--spring);
 }
 
-.skill-icon:hover .skill-glow {
+.orbit-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.orbit-ring circle {
+  fill: none;
+  stroke: var(--primary);
+  vector-effect: non-scaling-stroke;
+}
+
+.orbit-ring .ring-base {
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+/* bright streaks travelling along the orbit */
+.ring-trail {
+  animation: orbitSpin 9s linear infinite;
+}
+
+.ring-trail circle {
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 9 24.333;
+}
+
+.orbit-ring .trail-glow {
+  stroke-width: 14;
+  opacity: 0.22;
+}
+
+.open .ring-trail {
+  animation-duration: 4s;
+}
+
+.ring-dash {
   opacity: 0.35;
+  animation: orbitSpin 40s linear infinite reverse;
 }
 
-.skill-svg {
-  position: relative;
-  font-size: 2.8rem;
-  transition: transform 0.4s;
+.ring-dash circle {
+  stroke-width: 1.5;
+  stroke-dasharray: 1.2 1.2;
 }
 
-.skill-icon:hover .skill-svg {
-  transform: scale(1.18) rotate(-6deg);
+/* the spinning parts get their own GPU layer, and rest while off screen */
+.ring-trail,
+.ring-dash,
+.eye-blades,
+.core-sparks {
+  will-change: transform;
 }
 
-.skill-name {
-  position: relative;
+.orbit.away *,
+.orbit.away *::before {
+  animation-play-state: paused;
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.branch {
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 0.25s, opacity 0.25s;
+}
+
+.branch.shown {
+  stroke-dashoffset: 0;
+  opacity: 0.6;
+  transition: stroke-dashoffset 0.45s ease-out var(--delay), opacity 0.25s;
+}
+
+.branch.shown.faded {
+  opacity: 0.08;
+}
+
+/* ---------- Core ---------- */
+.core,
+.core-sparks,
+.shockwave,
+.cat,
+.tech {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.core {
+  z-index: 3;
+  width: var(--core);
+  height: var(--core);
+  margin: calc(var(--core) / -2) 0 0 calc(var(--core) / -2);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  scale: var(--core-idle);
+  box-shadow: 0 0 34px rgba(229, 37, 42, 0.5);
+  transition: scale 0.6s var(--spring), box-shadow 0.3s;
+  animation: corePulse 2.4s ease-in-out infinite;
+}
+
+.open .core {
+  scale: 1;
+}
+
+.core:hover {
+  box-shadow: 0 0 60px rgba(229, 37, 42, 0.85);
+}
+
+.eye {
+  position: absolute;
+  inset: 0;
+}
+
+.eye svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.eye-blades {
+  animation: orbitSpin 9s linear infinite;
+}
+
+.eye-b,
+.eye-dot {
+  transition: opacity 0.3s, transform 0.5s var(--spring);
+}
+
+.eye-dot,
+.open .eye-b {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.open .eye-dot {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes corePulse {
+  50% { transform: scale(1.06); }
+}
+
+/* three sparks circling the core once it is open */
+.core-sparks {
+  z-index: 2;
+  width: calc(var(--core) * 1.24);
+  height: calc(var(--core) * 1.24);
+  margin: calc(var(--core) * -0.62) 0 0 calc(var(--core) * -0.62);
+  border: 1px solid rgba(229, 37, 42, 0.5);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  animation: orbitSpin 5s linear infinite;
+}
+
+.open .core-sparks {
+  opacity: 1;
+}
+
+.core-sparks span {
+  position: absolute;
+  inset: 0;
+}
+
+.core-sparks span:nth-child(2) { transform: rotate(120deg); }
+.core-sparks span:nth-child(3) { transform: rotate(240deg); }
+
+.core-sparks span::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary-2);
+  box-shadow: 0 0 12px var(--primary);
+}
+
+.shockwave {
+  pointer-events: none;
+}
+
+.shockwave span {
+  position: absolute;
+  width: 34cqw;
+  height: 34cqw;
+  margin: -17cqw 0 0 -17cqw;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  opacity: 0;
+  animation: shock 0.9s ease-out;
+}
+
+.shockwave span:last-child {
+  animation-delay: 0.15s;
+}
+
+@keyframes shock {
+  from { opacity: 0.8; transform: scale(0.5); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+
+/* ---------- Category nodes ---------- */
+.cat,
+.tech {
+  transform: translate(calc(-50% + var(--x) * 1cqw), calc(-50% + var(--y) * 1cqw));
+}
+
+.cat {
+  z-index: 4;
+  width: var(--cat);
+  height: var(--cat);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--primary);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 37, 42, 0.28), rgba(229, 37, 42, 0.06)), var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--cat-icon);
+  cursor: pointer;
+  scale: var(--cat-idle);
+  box-shadow: 0 0 16px rgba(229, 37, 42, 0.3);
+  transition: transform 0.6s var(--spring), scale 0.4s var(--spring), box-shadow 0.3s, opacity 0.3s;
+}
+
+.open .cat {
+  scale: 1;
+}
+
+/* "scale" applies around the element's own spot, so hovering never moves the node */
+.cat:hover {
+  box-shadow: 0 0 34px rgba(229, 37, 42, 0.75);
+}
+
+.cat.lit {
+  background: radial-gradient(circle, rgba(229, 37, 42, 0.6), rgba(229, 37, 42, 0.2)), var(--bg);
+  box-shadow: 0 0 42px rgba(229, 37, 42, 0.85);
+}
+
+.core:focus-visible,
+.cat:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* names appear on hover, keyboard focus, or a tap on touch screens */
+.cat-name,
+.tech-name {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--gradient);
+  color: #fff;
+  font-size: 13px;
   font-weight: 600;
-  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.cat:hover,
+.cat:focus-visible {
+  z-index: 6;
+}
+
+.cat:focus-visible .cat-name,
+.tech-tile:focus .tech-name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .cat:hover .cat-name,
+  .tech-tile:hover .tech-name { opacity: 1; }
+}
+
+.orbit-caption {
+  margin-top: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.orbit-caption strong {
+  color: var(--text);
+}
+
+.bolts {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bolts path {
+  fill: none;
+  stroke: var(--primary-2);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: bolt 0.26s steps(2) calc(var(--k) * 0.05s) 3;
+}
+
+@keyframes bolt {
+  0%, 60% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Skill tiles ---------- */
+.tech {
+  z-index: 2;
+  width: var(--tile);
+  opacity: 0;
+  visibility: hidden;
+  scale: 0.2;
+  transition: transform 0.3s ease-in, scale 0.3s ease-in, opacity 0.25s, visibility 0s 0.3s;
+}
+
+.shown .tech {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  transition: transform 0.6s var(--spring) var(--delay), scale 0.6s var(--spring) var(--delay),
+    opacity 0.25s var(--delay), visibility 0s var(--delay);
+}
+
+.tech:hover,
+.tech:focus-within {
+  z-index: 5;
+}
+
+.tech-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--tile);
+  border: 1px solid rgba(229, 37, 42, 0.45);
+  border-radius: 24%;
+  background: linear-gradient(rgba(229, 37, 42, 0.1), rgba(229, 37, 42, 0.04)), var(--bg);
+  font-size: var(--tile-icon);
+  outline: none;
+  transition: transform 0.3s var(--spring), border-color 0.3s, box-shadow 0.3s, opacity 0.3s;
+}
+
+.tech-tile:hover,
+.tech-tile:focus {
+  transform: scale(1.18);
+  border-color: var(--tint);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--tint) 55%, transparent);
+}
+
+.faded .tech-tile {
+  opacity: 0.16;
+}
+
+.orbit-group.faded .cat {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shown .tech,
+  .branch.shown { transition-delay: 0s; }
+  .bolts,
+  .shockwave { display: none; }
+}
+
+/* on small screens, names near an edge lean towards the middle so they stay on the page */
+.orbit.compact .tech-name {
+  transform: translateX(calc(-50% - var(--x) * 0.9%));
 }

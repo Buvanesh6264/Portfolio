@@ -1,6 +1,7 @@
 const words = [
-  "React", "Next.js", "Node.js", "Express", "MongoDB", "Redis",
-  "MySQL", "React Native", "JavaScript", "JWT", "API Integration", "Git",
+  "React", "Next.js", "TypeScript", "Node.js", "Fastify", "Express", "PostgreSQL", "MySQL",
+  "MongoDB", "Prisma", "Redis", "React Native", "Socket.io", "Tailwind CSS", "Server Hosting", "Load Management", "Razorpay", "JWT",
+  "Claude Code", "AI Agents",
 ];
 
 // Infinite scrolling tech strip; the list is doubled so the loop is seamless.

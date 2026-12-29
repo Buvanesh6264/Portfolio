@@ -1,6 +1,7 @@
 import "../style/Hero.css";
-import img from "../assets/buvaneshphoto.jpg";
+import img from "../assets/buvanesh-portrait.webp";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { FaLinkedin, FaGithub, FaDownload, FaArrowDown } from "react-icons/fa";
 import resume from "../assets/Buvanesh.pdf";
 import Particles from "./Particles";
@@ -44,9 +45,6 @@ const Hero = () => {
       <div className="container">
         <div className="hero-content">
           <div className="hero-text">
-            <span className="hero-badge anim" style={{ "--d": "0.1s" }}>
-              <span className="pulse-dot" /> Full Stack Developer · {experienceLabel()}+ Years Experience
-            </span>
             <h1 className="hero-title anim" style={{ "--d": "0.25s" }}>
               Hi, I'm{" "}
               <span className="gradient-text hero-name" aria-label="Buvanesh M">
@@ -66,8 +64,8 @@ const Hero = () => {
               scalable, secure, and user-friendly web and mobile applications.
             </p>
             <div className="hero-actions anim" style={{ "--d": "0.7s" }}>
-              <a href="#contact" className="btn btn-primary">Contact Me</a>
-              <a href="#projects" className="btn btn-secondary">View Projects</a>
+              <Link to="/#contact" className="btn btn-primary">Contact Me</Link>
+              <Link to="/#projects" className="btn btn-secondary">View Projects</Link>
               <a href={resume} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 <FaDownload /> Resume
               </a>
@@ -88,17 +86,14 @@ const Hero = () => {
                 <span className="ring ring-1" />
                 <span className="ring ring-2" />
                 <img src={img} alt="Buvanesh M" />
-                <span className="float-chip chip-1">⚛ React</span>
-                <span className="float-chip chip-2">▲ Next.js</span>
-                <span className="float-chip chip-3">🍃 MongoDB</span>
               </div>
             </Tilt>
           </div>
         </div>
       </div>
-      <a href="#about" className="scroll-hint" aria-label="Scroll down">
+      <Link to="/#about" className="scroll-hint" aria-label="Scroll down">
         <FaArrowDown />
-      </a>
+      </Link>
     </section>
   );
 };

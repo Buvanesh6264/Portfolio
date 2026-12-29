@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { FaSun, FaMoon } from "react-icons/fa";
 import "../style/Header.css";
 
@@ -22,30 +23,25 @@ const Header = ({ activeSection, darkMode, setDarkMode }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-    setIsMenuOpen(false);
-  };
-
   return (
     <header className={`header ${scrolled ? "scrolled" : ""}`}>
       <div className="container">
         <div className="header-content">
-          <a href="#home" className="logo">
+          <Link to="/#home" className="logo">
             Buvanesh<span className="gradient-text">.</span>
-          </a>
+          </Link>
 
           <nav className={`nav ${isMenuOpen ? "open" : ""}`}>
             <ul className="nav-list">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <button
-                    onClick={() => scrollToSection(item.id)}
+                  <Link
+                    to={`/#${item.id}`}
+                    onClick={() => setIsMenuOpen(false)}
                     className={`nav-link ${activeSection === item.id ? "active" : ""}`}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
