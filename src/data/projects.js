@@ -9,8 +9,15 @@ export const projects = [
     slug: "nbfc-microfinance-erp",
     title: "Multi-Company NBFC & Microfinance ERP",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/mfi-dashboard.webp" },
+      { title: "Gold stock", src: "/screens/mfi-gold.webp" },
+      { title: "Loan product", src: "/screens/mfi-loanproduct.webp" },
+      { title: "Roles", src: "/screens/mfi-roles.webp" },
+      { title: "Insurance", src: "/screens/mfi-insurance.webp" },
+    ],
     summary:
-      "One lending platform, customised for several finance companies: member onboarding, loans, collections, accounting and HR in a single system.",
+      "One lending platform, customised for several finance companies: group, product and gold loans, collections, accounting, HR and payroll in a single system.",
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis"],
     overview:
       "A complete operations system for finance companies that lend to groups of members through branches. It follows a loan from the first member visit to the final repayment, and keeps the accounts, staff and reports in step along the way.",
@@ -25,32 +32,84 @@ export const projects = [
       { title: "Close the day", text: "The branch clears its end-of-day checklist and locks the date before moving to the next one." },
     ],
     modules: [
-      { title: "Multi-company core", text: "One shared codebase, with a version per company for its own branding, policies and features. Improvements to the core flow out to every company." },
-      { title: "Multi-branch structure", text: "Region, division, area, branch, center and group, with each user's data limited to the branches they are allowed to see." },
-      { title: "Loan products", text: "Group loans, gold loans and mobile/product loans, each with its own rules, charges and closure process." },
+      { title: "Product loans", text: "Mobile and product loans sold through partner shops: shop and member approval, disbursement, collections, pre-closure, and phone lock requests that need approval." },
+      { title: "Mortgage gold loans", text: "Ornaments recorded by karat, net weight and photo, with daily rates, schemes and interest slabs. Covers gold hubs, bank pledge, custody tracking, return and auction." },
+      { title: "HR and payroll", text: "Monthly payroll built from salary components, paid days and loss of pay, with a preview before the bulk run, payslips, history and revert. Staff loan and salary advance recoveries are linked to it." },
+      { title: "Attendance and field tracking", text: "Face-verified punch in and out within an allowed radius, shifts, holidays, leave, permissions, regularization and live tracking of field staff." },
+      { title: "Employee lifecycle", text: "Onboarding, documents, confirmation, promotion, increment, transfer, performance reviews, claims, exit clearance and final settlement." },
+      { title: "Group loans", text: "Member enrolment with KYC, centers and groups, staged approval, disbursement, repayment schedules, renewal and closure." },
       { title: "Collections", text: "Demand sheets, bulk and single collection, arrears, advance and early closure." },
-      { title: "Accounting", text: "Chart of accounts, receipts, payments, contra and journal vouchers, day book and inter-branch transfers." },
-      { title: "HR and payroll", text: "Attendance, leave, claims, salary, staff loans and employee onboarding to exit." },
-      { title: "Reports", text: "Demand, portfolio, collection, accounting and management reports with Excel and PDF export." },
+      { title: "Accounting", text: "Chart of accounts, receipts, payments, contra and journal vouchers, day book, bank day book, profit and loss, and balance sheet." },
+      { title: "Credit bureau check", text: "CRIF High Mark reports are pulled for a member before lending, with a log of every check and an export file for bureau reporting." },
+      { title: "Super Admin control", text: "One panel above all companies: create a company, set its plan and limits, switch modules and features on or off, and follow payments, health, traffic, updates and backups." },
+      { title: "Branches and roles", text: "Region, division, area, branch, center and group, with each user's data limited to the branches they are allowed to see." },
+      { title: "Reports", text: "Demand, portfolio, collection, gold, HR, accounting and management reports with Excel and PDF export." },
     ],
     highlights: [
+      { title: "Payroll tied to attendance", text: "Paid days and loss of pay feed the salary, components can follow a percentage with a ceiling, and the whole month can be previewed before it is run. A wrong run can be reverted." },
+      { title: "Every gold item is traceable", text: "Each ornament has its own weight, value, photos and custody status, so its place is known from branch to hub to bank and back to the customer." },
+      { title: "One product, many companies", text: "Each company has its own database, and the Super Admin decides which modules it gets, so a new company does not need a new codebase." },
       { title: "Maker-checker everywhere", text: "Collections recorded by field staff need a manager's approval before they count. Early closures and refunds follow the same rule." },
       { title: "End-of-day locking", text: "Each branch works on its own business date. Pending approvals or a missing cash count stop the day from closing, so past figures cannot shift quietly." },
       { title: "Accounting that posts itself", text: "Disbursements and collections create their own ledger entries, with markers that prevent the same entry from posting twice." },
       { title: "Permissions as data", text: "Admins build roles from page and button permissions, with branch scope and field masking, without a code change." },
     ],
     contribution:
-      "I work across the stack on this as part of the team: API routes and business logic, collection and accounting screens, reports, product loans, and admin settings.",
+      "I work across the stack on this as part of the team. My work includes the mortgage gold loan module (schemes, collections, bank pledge, auction and reports), product loan flows (loan tracker, edit requests, shop transfers, pre-closure), staff loans, salary advances and travel claims, accounting reports such as profit and loss, balance sheet and bank day book, end-of-day reports, and the admin control panel.",
   },
   {
-    slug: "innex-supply-chain-erp",
-    title: "INNEX Supply Chain ERP",
+    slug: "highmark-credit-gateway",
+    title: "High Mark Credit Report Gateway",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/hm-dashboard.webp" },
+      { title: "Customers", src: "/screens/hm-customers.webp" },
+      { title: "Reports", src: "/screens/hm-reports.webp" },
+      { title: "API docs", src: "/screens/hm-api.webp" },
+    ],
     summary:
-      "A B2B supply ERP that connects hotels, suppliers and delivery agents, from placing an order to delivery, payment and ledgers.",
-    technologies: ["React", "TypeScript", "Fastify", "MySQL", "MQTT"],
+      "An API gateway and admin panel for CRIF High Mark credit reports: lenders call one simple API, and usage is billed from a prepaid wallet.",
+    technologies: ["Fastify", "TypeScript", "React", "Prisma", "MySQL"],
     overview:
-      "INNEX coordinates the daily supply of chicken and eggs to hotels. Hotels order, INNEX splits each order across suppliers, and delivery agents take it straight from supplier to hotel with no warehouse in between.",
+      "The gateway sits between lending software and the CRIF High Mark credit bureau. It checks each request, fetches the report, charges the customer's wallet and stores the result, while an admin panel controls customers, keys, prices and payments.",
+    problem:
+      "The bureau's own format is strict and detailed, and every report costs money. Connecting each lending system directly would repeat the same work, spread the credentials around and make it hard to see who used what.",
+    flow: [
+      { title: "Request", text: "The lending system sends the borrower's details and consent with its API key." },
+      { title: "Check", text: "The key, wallet balance and required details are checked before the bureau is contacted." },
+      { title: "Fetch", text: "The request is converted to the bureau's format, and the reply back to a simple one." },
+      { title: "Charge", text: "The wallet is charged only when a report or a clear no-record answer comes back." },
+      { title: "Store", text: "The report is saved in the same step as the charge, so the two always match." },
+    ],
+    modules: [
+      { title: "Credit report API", text: "One endpoint to fetch a report, plus wallet balance and recent reports for each customer." },
+      { title: "Customers and API keys", text: "Create customers, issue keys and see each one's usage." },
+      { title: "Prepaid wallet", text: "Payments, receipts, a running ledger and customer statements." },
+      { title: "Reports", text: "Every report pulled, with filters, a detail view and CSV export." },
+      { title: "Settings", text: "Pricing, admin users, a bureau connection check and a test pull." },
+    ],
+    highlights: [
+      { title: "No double charging", text: "Repeating a request with the same reference returns the stored report free, and a failed bureau call is never charged." },
+      { title: "Balances that stay correct", text: "The customer's balance is locked while it changes, so requests arriving together cannot overspend the wallet." },
+      { title: "Sensitive details protected", text: "Aadhaar numbers are stored masked." },
+    ],
+  },
+  {
+    slug: "b2b-service-platform",
+    title: "B2B Service Platform",
+    type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/b2b-dashboard.webp" },
+      { title: "Orders", src: "/screens/b2b-orders.webp" },
+      { title: "Products", src: "/screens/b2b-products.webp" },
+      { title: "Supplier workload", src: "/screens/b2b-allocation.webp" },
+    ],
+    summary:
+      "A B2B supply platform with an admin panel, two mobile apps and a public website, connecting hotels, suppliers and delivery agents from order to payment.",
+    technologies: ["React", "TypeScript", "Flutter", "Fastify", "MySQL", "MQTT"],
+    website: "https://innex.in/",
+    overview:
+      "The platform coordinates the daily supply of fresh food to hotels, such as chicken, eggs, fish, mutton, fruits and vegetables. Hotels order, the system splits each order across suppliers, and delivery agents take it straight from supplier to hotel with no warehouse in between.",
     problem:
       "Fresh stock has short deadlines, one supplier may not cover a whole order, and three different parties need to know what happens next. Payment is cash or credit, so what each hotel owes and what each supplier is due must always be exact.",
     flow: [
@@ -62,10 +121,12 @@ export const projects = [
       { title: "Settle", text: "Cash or credit is recorded, and hotel, supplier and agent balances update." },
     ],
     modules: [
-      { title: "Admin", text: "Orders, planning, allocation, approvals, pricing, employees, branches and reports." },
-      { title: "Hotel storefront", text: "District-based catalogue, quantity pricing, orders, payments and ledger." },
+      { title: "Admin panel", text: "Orders, supplier allocation, approvals, pricing, offers, payments, live tracking, employees with role permissions, website content and reports." },
+      { title: "Hotel mobile app", text: "Flutter app for hotels: browse by category, see offers, order for a delivery date, save addresses on a map and follow orders and the ledger." },
+      { title: "Delivery agent app", text: "Flutter app for agents: assigned orders, pickup and delivery steps, live location, bills, credit and delivery history." },
+      { title: "Public website", text: "Introduces the service to hotels with the product catalogue, how ordering works, common questions and hotel registration." },
+      { title: "Hotel web portal", text: "District-based catalogue, quantity pricing, orders, cancellations, payments and ledger in the browser." },
       { title: "Supplier portal", text: "Assigned shares, preparation, own cost slabs, invoices and payments." },
-      { title: "Mobile apps", text: "Separate apps for hotels and for delivery agents, working from the same backend." },
       { title: "Ledgers and credit", text: "Hotel dues, supplier payables, agent cash in hand and credit terms." },
       { title: "Branches and districts", text: "Each branch covers its own districts, with branch-level staff, ledgers and tracking." },
     ],
@@ -76,12 +137,17 @@ export const projects = [
       { title: "Live updates with limits", text: "MQTT pushes order and delivery events, and each user can only subscribe to their own topics." },
     ],
     contribution:
-      "I contributed as part of the team, mainly to the React web app, along with backend modules, database changes and automated tests.",
+      "I contributed as part of the team, mainly to the React web app and its backend: order cancellation with approval, supplier requirements and products, roles and permissions, database changes and automated tests.",
   },
   {
-    slug: "laundrospark",
-    title: "LaundroSpark Laundry Management",
+    slug: "laundry-management",
+    title: "Laundry Management System",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/laundry-dashboard.webp" },
+      { title: "Orders", src: "/screens/laundry-orders.webp" },
+      { title: "Revenue", src: "/screens/laundry-revenue.webp" },
+    ],
     summary:
       "Runs a laundry business from doorstep pickup to delivery, with map-based pickups, GST billing and bills sent on WhatsApp.",
     technologies: ["React", "TypeScript", "Fastify", "MySQL", "Google Maps"],
@@ -115,6 +181,11 @@ export const projects = [
     slug: "chit-fund-management",
     title: "Chit Fund Management",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/chit-dashboard.webp" },
+      { title: "Auctions", src: "/screens/chit-auction.webp" },
+      { title: "Schemes", src: "/screens/chit-schemes.webp" },
+    ],
     summary:
       "Runs chit schemes end to end: groups, monthly auctions, agent collections, settlements and a daily cash book.",
     technologies: ["React", "TypeScript", "Fastify", "MySQL", "Sequelize"],
@@ -145,6 +216,11 @@ export const projects = [
     slug: "parcel-logistics",
     title: "Parcel Logistics System",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/sms-dashboard.webp" },
+      { title: "Delivery", src: "/screens/sms-delivery.webp" },
+      { title: "Profit and loss", src: "/screens/sms-profit.webp" },
+    ],
     summary:
       "Books parcels, plans trips with vehicles and crew, tracks delivery status and works out profit for each day.",
     technologies: ["React", "TypeScript", "Fastify", "MySQL", "Sequelize"],
@@ -175,6 +251,11 @@ export const projects = [
     slug: "isp-billing-portal",
     title: "ISP Billing & Recharge Portal",
     type: "Client Work",
+    images: [
+      { title: "Dashboard", src: "/screens/isp-dashboard.webp" },
+      { title: "Plans", src: "/screens/isp-plans.webp" },
+      { title: "Customers", src: "/screens/isp-customers.webp" },
+    ],
     summary:
       "Lets internet customers view plans, recharge online and download invoices, synced with the provider's network system.",
     technologies: ["React", "TypeScript", "Fastify", "MySQL", "Razorpay"],

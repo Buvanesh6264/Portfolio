@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "../style/Projects.css";
-import { FaGithub, FaArrowRight, FaLock } from "react-icons/fa";
+import { FaGithub, FaArrowRight, FaExternalLinkAlt, FaLock } from "react-icons/fa";
 import Reveal from "./Reveal";
 import { ProjectScreen, ModuleScreen } from "./ProjectScreen";
 import { projects, projectTypes } from "../data/projects";
@@ -36,12 +36,17 @@ const CaseStudy = ({ project, onOpen }) => (
         <Link to={`/projects/${project.slug}`} onClick={onOpen} className="btn btn-primary">
           Full case study <FaArrowRight />
         </Link>
+        {project.website && (
+          <a href={project.website} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            <FaExternalLinkAlt /> Visit website
+          </a>
+        )}
         {project.githubLink ? (
           <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
             <FaGithub /> GitHub
           </a>
         ) : (
-          project.type === "Client Work" && (
+          project.type === "Client Work" && !project.website && (
             <span className="case-private"><FaLock aria-hidden="true" /> Private client code</span>
           )
         )}

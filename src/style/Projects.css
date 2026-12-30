@@ -109,6 +109,8 @@
   transition: border-color 0.3s, box-shadow 0.3s, opacity 0.3s;
 }
 
+.screen-shot { display: block; width: 100%; height: 100%; object-fit: cover; }
+
 .frame .screen { opacity: 0.55; }
 .frame:hover .screen { opacity: 0.85; }
 

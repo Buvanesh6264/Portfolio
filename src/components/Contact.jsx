@@ -13,13 +13,12 @@ import {
 } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import Reveal from "./Reveal";
-import { Crow } from "./Crow";
-import CrowDispatch, { Takeoff, FLIGHT_MS } from "./CrowDispatch";
+import SendStatus, { preloadCrow } from "./SendStatus";
 
 const EMAIL = "bbuvanesh19@gmail.com";
 const MAX_MESSAGE = 500;
 const MIN_MESSAGE = 10;
-const TAKEOFF_MS = 1300; // the crows get at least this long, however fast the message goes
+const MIN_SENDING = 2200; // keeps the sending animation from just flashing by
 const PURPOSES = ["Full-Time", "Freelance", "Collab"];
 const EMPTY = { name: "", email: "", message: "" };
 
@@ -84,7 +83,7 @@ const Contact = () => {
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [purpose, setPurpose] = useState(PURPOSES[0]);
-  // idle -> sending -> flying -> sent, or back to the form as "error"
+  // idle -> sending -> sent, or back to the form as "error"
   const [status, setStatus] = useState("idle");
   const [copied, setCopied] = useState(false);
   const sending = status === "sending";
@@ -136,7 +135,7 @@ const Contact = () => {
           },
           { publicKey: "e6cNkb-WMl2YBJ2UN" }
         ),
-        wait(calm ? 0 : TAKEOFF_MS),
+        wait(calm ? 0 : MIN_SENDING),
       ]);
     } catch (error) {
       console.log("FAILED...", error?.text ?? error);
@@ -147,11 +146,7 @@ const Contact = () => {
     }
     if (!mounted.current) return;
     setValues(EMPTY);
-    if (!calm) {
-      setStatus("flying");
-      await wait(FLIGHT_MS);
-    }
-    if (mounted.current) setStatus("sent");
+    setStatus("sent");
   };
 
   const copyEmail = async () => {
@@ -164,7 +159,7 @@ const Contact = () => {
     }
   };
 
-  const delivered = status === "flying" || status === "sent";
+  const delivered = status === "sent";
 
   return (
     <section id="contact" className="contact-section">
@@ -233,7 +228,8 @@ const Contact = () => {
               <form
                 ref={form}
                 onSubmit={handleSubmit}
-                className={`contact-form ${sending ? "sending" : ""}`}
+                onFocus={preloadCrow}
+                className={`contact-form ${sending || delivered ? "away" : ""}`}
                 inert={delivered}
                 noValidate
               >
@@ -290,13 +286,9 @@ const Contact = () => {
                   </span>
                 </Field>
 
-                <div className="send-row">
-                  {sending && <Takeoff />}
-                  <button type="submit" className="send-btn" aria-disabled={sending}>
-                    {sending ? "Sending..." : "Send Message"} <FaFeatherAlt aria-hidden="true" />
-                    <svg className="send-crow" viewBox="-50 -42 100 62" aria-hidden="true"><Crow /></svg>
-                  </button>
-                </div>
+                <button type="submit" className="send-btn" aria-disabled={sending}>
+                  Send Message <FaFeatherAlt aria-hidden="true" />
+                </button>
 
                 <p className="form-error" role="alert">
                   {status === "error" && (
@@ -308,7 +300,7 @@ const Contact = () => {
                 </p>
               </form>
 
-              {delivered && <CrowDispatch step={status} onAgain={() => setStatus("idle")} />}
+              {(sending || delivered) && <SendStatus sent={delivered} onAgain={() => setStatus("idle")} />}
             </div>
           </div>
         </Reveal>

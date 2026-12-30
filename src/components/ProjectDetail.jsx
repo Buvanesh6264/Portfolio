@@ -1,6 +1,6 @@
 import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { FaArrowLeft, FaArrowRight, FaGithub, FaLock } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight, FaExternalLinkAlt, FaGithub, FaLock } from "react-icons/fa";
 import "../style/ProjectDetail.css";
 import { ProjectScreen } from "./ProjectScreen";
 import { projects, getProject } from "../data/projects";
@@ -154,6 +154,11 @@ const CaseStudy = ({ project }) => {
           <Link to="/projects" className="btn btn-secondary detail-back">
             <FaArrowLeft /> Back to projects
           </Link>
+          {project.website && (
+            <a href={project.website} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              <FaExternalLinkAlt /> Visit website
+            </a>
+          )}
           {project.githubLink && (
             <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               <FaGithub /> GitHub code

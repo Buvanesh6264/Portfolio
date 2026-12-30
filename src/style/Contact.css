@@ -6,7 +6,7 @@
   z-index: 1;
 }
 
-/* one framed panel; the crow scenes cover it once a message is delivered */
+/* one framed panel */
 .contact-panel {
   --line: color-mix(in srgb, var(--primary) 40%, transparent);
   position: relative;
@@ -144,7 +144,10 @@
 }
 
 /* ---------- Right: the form ---------- */
-.contact-form-side { padding-left: 40px; }
+.contact-form-side {
+  position: relative;
+  padding-left: 40px;
+}
 
 .contact-form {
   display: grid;
@@ -277,8 +280,6 @@
   font-size: 0.88rem;
 }
 
-.send-row { position: relative; }
-
 .send-btn {
   position: relative;
   z-index: 1;
@@ -309,30 +310,9 @@
   outline-offset: 3px;
 }
 
-/* the crow waiting on the button leaves with the message */
-.send-crow {
-  position: absolute;
-  right: 10px;
-  bottom: 12px;
-  width: 74px;
-  overflow: visible;
-  transition: transform 0.4s, opacity 0.3s;
-}
-
-.send-btn:hover .send-crow { transform: translate(4px, -7px); }
-
-.sending .send-btn { cursor: wait; }
-.sending .send-crow { opacity: 0; }
-
-/* what was typed fades away as the crows take off */
-.contact-form .field,
-.contact-form .purpose { transition: opacity 0.9s, transform 0.9s; }
-
-.contact-form.sending .field,
-.contact-form.sending .purpose {
-  opacity: 0.18;
-  transform: translateY(-8px);
-}
+/* while sending and once sent, SendStatus takes its place */
+.contact-form { transition: opacity 0.35s; }
+.contact-form.away { opacity: 0; }
 
 @media (max-width: 860px) {
   .contact-panel { padding: 22px 20px 24px; }
@@ -342,14 +322,8 @@
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
-  /* here the crow scenes cover just the form, which is what is on screen */
   .contact-form-side {
-    position: relative;
     margin: 0 -20px -24px;
     padding: 26px 20px 24px;
   }
-}
-
-@media (max-width: 400px) {
-  .send-crow { width: 56px; right: 4px; }
 }

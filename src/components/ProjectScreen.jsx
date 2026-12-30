@@ -42,15 +42,23 @@ const Bar = () => (
   <span className="screen-bar" aria-hidden="true"><i /><i /><i /></span>
 );
 
-// Large screen in the filmstrip: modules in the sidebar, the project's steps in the middle.
+// Large screen in the filmstrip: the first screenshot, or else a drawing with modules in the sidebar, the project's steps in the middle.
 export const ProjectScreen = memo(({ project, number }) => {
+  const shot = project.images?.[0];
+  if (shot) {
+    return (
+      <span className="screen">
+        <img className="screen-shot" src={shot.src} alt={project.title} width="1280" height="800" loading="lazy" decoding="async" />
+      </span>
+    );
+  }
   const tiles = project.flow ?? project.modules;
   return (
     <span className="screen">
       <Bar />
       <span className="screen-body">
         <span className="screen-side" aria-hidden="true">
-          {project.modules.map((m) => <span key={m.title}>{m.title}</span>)}
+          {project.modules.slice(0, 9).map((m) => <span key={m.title}>{m.title}</span>)}
         </span>
         <span className="screen-main">
           <span className="screen-title"><b>{number}</b> {project.title}</span>

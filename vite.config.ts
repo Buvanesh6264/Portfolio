@@ -42,6 +42,8 @@ const projectPages = (): Plugin => {
 
 export default defineConfig({
   plugins: [react(), projectPages()],
+  // Windows can reserve the default port 5173 ("listen EACCES"), so use another one
+  server: { port: 3000 },
   css: {
     postcss: {
       plugins: [autoprefixer()],
