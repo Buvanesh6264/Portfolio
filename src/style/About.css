@@ -1,39 +1,8 @@
 .about-content {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 60px;
   align-items: center;
-}
-
-.photo-frame {
-  position: relative;
-  max-width: 340px;
-  margin: 0 auto;
-}
-
-.photo-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: var(--gradient);
-  transform: translate(14px, 14px);
-  opacity: 0.85;
-  transition: transform 0.4s;
-}
-
-.photo-frame:hover::before {
-  transform: translate(22px, 22px) rotate(2deg);
-}
-
-.profile-image {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 24px;
-  border: 1px solid var(--border);
 }
 
 .about-text p {
@@ -42,58 +11,91 @@
   margin-bottom: 16px;
 }
 
-.about-info {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 28px;
+/* terminal card beside the bio */
+.terminal.reveal { transition-duration: 0.4s; }
+
+.terminal {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  font-size: 0.95rem;
+  overflow: hidden;
 }
 
-.info-item {
+.terminal-bar {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  box-shadow: none;
-  transition: transform 0.3s, border-color 0.3s;
-}
-
-.info-item.in-view:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary);
-}
-
-.info-icon {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--gradient);
-  color: #fff;
-}
-
-.info-label {
-  display: block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
   color: var(--muted);
 }
 
-.info-value {
-  display: block;
-  font-weight: 600;
-  font-size: 0.92rem;
-  word-break: break-word;
+.terminal-dot {
+  animation: terminalPulse 2s ease-in-out infinite;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
 }
+
+.terminal-body {
+  padding: 28px 24px 32px;
+}
+
+.terminal-command {
+  margin-bottom: 32px;
+  color: var(--muted);
+}
+
+.terminal-prompt {
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.terminal dl {
+  display: grid;
+  gap: 12px;
+}
+
+.terminal dl > div {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+}
+
+.terminal dt { color: var(--muted); }
+.terminal dd { font-weight: 600; }
 
 @media (max-width: 860px) {
   .about-content { grid-template-columns: 1fr; gap: 50px; }
 }
 
-@media (max-width: 520px) {
-  .about-info { grid-template-columns: 1fr; }
+/* typing effect: text still to come keeps its space but is invisible */
+.type-pending { color: transparent; }
+
+/* no width of its own, so the caret never pushes the text around */
+.type-caret {
+  position: relative;
+}
+
+.type-caret::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  width: 0.5em;
+  height: 1.1em;
+  background: var(--primary);
+  animation: caretBlink 0.9s steps(1) infinite;
+}
+
+@keyframes caretBlink {
+  50% { opacity: 0; }
+}
+
+@keyframes terminalPulse {
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--primary) 30%, transparent); }
 }

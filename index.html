@@ -2,12 +2,15 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Buvanesh M | Full Stack Developer</title>
   <meta name="description" content="Buvanesh M - Full Stack Developer (MERN, Next.js, React Native). Portfolio of projects, skills and experience.">
   <meta name="author" content="Buvanesh M">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="theme-color" content="#000000">
+  <!-- Paint black immediately, before the CSS and JS arrive (avoids a white flash on refresh) -->
+  <meta name="color-scheme" content="dark light">
+  <style>html { background: #000; color-scheme: dark; }</style>
 
   <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
   <!-- NOTE: crawlers need ABSOLUTE urls. After deploying, change og:image / twitter:image
@@ -16,7 +19,7 @@
   <meta property="og:site_name" content="Buvanesh M">
   <meta property="og:title" content="Buvanesh M | Full Stack Developer">
   <meta property="og:description" content="Full Stack Developer building scalable web and mobile apps with React, Next.js, Node.js and MongoDB. View my projects and experience.">
-  <meta property="og:image" content="%PUBLIC_URL%/og-image.png">
+  <meta property="og:image" content="/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Buvanesh M - Full Stack Developer">
@@ -25,14 +28,16 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Buvanesh M | Full Stack Developer">
   <meta name="twitter:description" content="Full Stack Developer building scalable web and mobile apps with React, Next.js, Node.js and MongoDB.">
-  <meta name="twitter:image" content="%PUBLIC_URL%/og-image.png">
+  <meta name="twitter:image" content="/og-image.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
   <noscript>You need to enable JavaScript to view this portfolio.</noscript>
   <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

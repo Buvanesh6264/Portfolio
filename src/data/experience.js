@@ -13,3 +13,33 @@ export const getExperienceYears = (now = new Date()) => {
 
 // Display string, e.g. "1.3" or "2" (no trailing ".0").
 export const experienceLabel = () => String(getExperienceYears());
+
+// Newest first.
+export const jobs = [
+  {
+    title: "Full Stack Developer",
+    company: "Knock the Globe",
+    url: "https://knocktheglobe.com/",
+    duration: "July 2025 – Present",
+    current: true,
+    description: [
+      "Building and maintaining full-stack web applications with React, Next.js, Node.js and Express.js.",
+      "Integrating third-party and internal APIs to power product features end to end.",
+      "Using Redis for caching to keep applications fast and responsive.",
+      "Deploying manually: frontend and backend on Linode servers, with the database managed separately on DigitalOcean.",
+    ],
+    tech: ["React", "Next.js", "Node.js", "Redis", "API Integration"],
+  },
+  {
+    title: "Software Development Intern",
+    company: "Renambl Technology",
+    url: "https://www.renambl.com/",
+    duration: "Feb 2025 – Apr 2025",
+    current: false,
+    description: [
+      "Worked with React, React Native, Express.js, and MongoDB to build secure, scalable, and user-friendly applications.",
+      "Gained experience in secure authentication using JWT, bcrypt for password encryption, and API development using Express.js.",
+    ],
+    tech: ["React", "React Native", "Express.js", "MongoDB", "JWT"],
+  },
+];

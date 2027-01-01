@@ -1,23 +1,21 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Experience from "./components/Experience";
+import Home from "./components/Home";
+import ProjectDetail from "./components/ProjectDetail";
+import ScrollManager from "./components/ScrollManager";
 import Footer from "./components/Footer";
 import Loader from "./components/Loader";
 import CursorGlow from "./components/CursorGlow";
-import Marquee from "./components/Marquee";
+import { SECTIONS, sectionOf } from "./data/sections";
 import "./App.css";
 import "./style/Effects.css";
 
-const SECTIONS = ["home", "about", "skills", "experience", "projects", "contact"];
-
 function App() {
+  const { pathname } = useLocation();
   const [activeSection, setActiveSection] = useState("home");
-  const [progress, setProgress] = useState(0);
+  const [showTop, setShowTop] = useState(false);
+  const progressRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [darkMode, setDarkMode] = useState(() => {
     try {
@@ -37,7 +35,15 @@ function App() {
   useEffect(() => {
     const handleScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+      const progress = max > 0 ? window.scrollY / max : 0;
+      // straight to the element: going through state would redraw the whole site on every scroll
+      progressRef.current.style.transform = `scaleX(${progress})`;
+      setShowTop(progress > 0.15);
+
+      if (!sectionOf(pathname)) {
+        setActiveSection(pathname.startsWith("/projects/") ? "projects" : "");
+        return;
+      }
 
       const position = window.scrollY + window.innerHeight / 3;
       let current = SECTIONS[0];
@@ -51,20 +57,21 @@ function App() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <div className={`app ${loaded ? "loaded" : ""}`}>
       <Loader onDone={() => setLoaded(true)} />
       <CursorGlow />
-      <a
-        href="#home"
-        className={`back-to-top ${progress > 15 ? "show" : ""}`}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className={`back-to-top ${showTop ? "show" : ""}`}
         aria-label="Back to top"
       >
         ↑
-      </a>
-      <div className="scroll-progress" style={{ width: `${progress}%` }} />
+      </button>
+      <div className="scroll-progress" ref={progressRef} />
       <div className="bg-blobs" aria-hidden="true">
         <span className="blob blob-1" />
         <span className="blob blob-2" />
@@ -76,14 +83,18 @@ function App() {
         setDarkMode={setDarkMode}
       />
       <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contact />
+        {/* one element for every section's address, so moving between them only scrolls */}
+        {sectionOf(pathname) ? (
+          <Home />
+        ) : (
+          <Routes>
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="*" element={<ProjectDetail />} />
+          </Routes>
+        )}
       </main>
+      {/* after the page, so it scrolls once the sections have their final height */}
+      <ScrollManager />
       <Footer />
     </div>
   );

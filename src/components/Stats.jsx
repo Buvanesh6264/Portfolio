@@ -7,7 +7,7 @@ const years = getExperienceYears();
 
 const stats = [
   { value: years, decimals: Number.isInteger(years) ? 0 : 1, suffix: "+", label: "Years Experience" },
-  { value: 3, decimals: 0, suffix: "", label: "Projects Built" },
+  { value: 30, decimals: 0, suffix: "+", label: "Projects Built" },
   { value: skills.length, decimals: 0, suffix: "+", label: "Technologies" },
   { value: 2, decimals: 0, suffix: "", label: "Companies" },
 ];

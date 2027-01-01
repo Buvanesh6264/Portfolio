@@ -14,15 +14,13 @@
   to { transform: none; opacity: 1; }
 }
 
-/* blur lives on a pseudo-element so it doesn't trap the fixed mobile drawer */
+/* background on a pseudo-element, so it can fade in */
 .header::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--header-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   opacity: 0;
   transition: opacity 0.3s;
@@ -54,6 +52,7 @@
 }
 
 .nav-link {
+  display: block;
   background: none;
   border: none;
   color: var(--muted);
@@ -79,24 +78,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.theme-toggle {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.4s, background 0.25s;
-}
-
-.theme-toggle:hover {
-  transform: rotate(25deg) scale(1.08);
-  background: var(--card-hover);
 }
 
 .menu-toggle {
@@ -160,5 +141,6 @@
     font-size: 1.05rem;
   }
 
-  .header-actions { position: relative; z-index: 2; }
+  /* no "position" here: the lamp hangs from the top of the header itself */
+  .header-actions { z-index: 2; }
 }
